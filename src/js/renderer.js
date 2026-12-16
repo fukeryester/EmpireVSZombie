@@ -36,9 +36,9 @@ window.Renderer=(()=>{
     [187,285,450,638,719].forEach((x,i)=>{rect(c,x,175,2,52,'#53666c');rect(c,x-9,173,12,3,'#8b9a93');rect(c,x-9,176,9,2,'#d5c291');poly(c,[[x-8,178],[x+3,178],[x+25,225],[x-28,225]],'#a5a18a0b');});
     line(c,0,151,900,158,'#142b37',1);line(c,0,155,900,153,'#203441',1);
     // shop neon signs, restrained palette fits the entire art direction
-    text(c,'永 安 押',48,194,'#cf957f',8);rect(c,45,185,40,12,'#1d3038');text(c,'永 安 押',48,194,'#cf957f',8);
-    rect(c,795,168,13,40,'#283038');text(c,'九',797,177,'#cf8891',8);text(c,'龍',797,188,'#cf8891',8);text(c,'冰',797,199,'#cf8891',8);
-    rect(c,446,210,45,11,'#263a40');text(c,'HONG KONG',450,218,'#80aaa8',6);
+    text(c,'金 冠 阁',48,194,'#cf957f',8);rect(c,45,185,40,12,'#1d3038');text(c,'金 冠 阁',48,194,'#cf957f',8);
+    rect(c,795,168,13,40,'#283038');text(c,'帝',797,177,'#cf8891',8);text(c,'都',797,188,'#cf8891',8);text(c,'坊',797,199,'#cf8891',8);
+    rect(c,446,210,45,11,'#263a40');text(c,'IMPERIAL',452,218,'#80aaa8',6);
     return canvas;
   }
   function base(c,p,time){const x=p.baseX,y=groundY(p.row);const civ=CIVS[p.civId],z=civ.side==='zom',dead=p.baseHp<=0;
@@ -51,9 +51,9 @@ window.Renderer=(()=>{
     rect(c,-10,-25,22,25,'#112633');rect(c,-6,-22,14,22,dead?'#28383e':'#567977');rect(c,0,-20,2,20,'#9bb1a6');rect(c,-46,-4,92,7,'#6b7b78');rect(c,-48,3,96,5,'#1a2c35');
     if(civ.theme==='finance'){rect(c,-20,-145,39,34,'#233f51');rect(c,-17,-142,33,28,'#426175');for(let i=0;i<5;i++)rect(c,-14+i*6,-141,2,26,'#b6b997');line(c,-1,-146,-1,-167,'#b6b997',2);}
     if(civ.theme==='street'){rect(c,-48,-50,13,45,'#4c5c61');rect(c,-45,-43,8,13,'#d0b889');rect(c,37,-38,18,34,'#536369');rect(c,40,-30,9,14,'#bcbda1');line(c,-44,-80,46,-66,'#748c87',1);for(let i=0;i<5;i++)rect(c,-30+i*13,-76+i*2,7,10,i%2?'#aab8ad':'#ac8870');rect(c,-27,-128,19,17,'#66817e');rect(c,-30,-131,25,4,'#a3b3a2');}
-    if(civ.theme==='police'){rect(c,-34,-90,68,4,'#24353e');rect(c,-21,-91,14,5,'#81b4b5');rect(c,8,-91,14,5,'#bc8580');rect(c,-14,-77,28,6,'#172c36');text(c,'POLICE',-12,-72,'#b4c7bd',5);}
+    if(civ.theme==='police'){rect(c,-34,-90,68,4,'#24353e');rect(c,-21,-91,14,5,'#81b4b5');rect(c,8,-91,14,5,'#bc8580');rect(c,-14,-77,28,6,'#172c36');text(c,'GUARD',-10,-72,'#b4c7bd',5);}
     if(civ.theme==='university'){poly(c,[[-42,-90],[-30,-106],[8,-106],[20,-90]],'#223a4a');for(let i=0;i<4;i++)line(c,-36+i*12,-91,-25+i*12,-103,'#89aaa1',2);rect(c,-6,-38,15,12,'#142b34');rect(c,-1,-37,4,10,'#bdd0b8');rect(c,-4,-34,10,4,'#bdd0b8');line(c,-24,-129,-24,-151,'#9ab7aa',2);rect(c,-30,-153,15,3,'#b3c8b8');}
-    if(civ.theme==='gang'){rect(c,-43,-60,7,53,'#baa3b1');rect(c,38,-60,7,53,'#baa3b1');rect(c,-37,-55,74,7,'#3f3046');text(c,'龍 興 社',-23,-49,'#d4b9c8',8);rect(c,-22,-96,45,5,'#b793a9');rect(c,-3,-135,4,23,'#bca5b6');poly(c,[[0,-139],[-12,-127],[0,-116],[12,-127]],'#d4b7bf');}
+    if(civ.theme==='gang'){rect(c,-43,-60,7,53,'#baa3b1');rect(c,38,-60,7,53,'#baa3b1');rect(c,-37,-55,74,7,'#3f3046');text(c,'黑 曜 盟',-23,-49,'#d4b9c8',8);rect(c,-22,-96,45,5,'#b793a9');rect(c,-3,-135,4,23,'#bca5b6');poly(c,[[0,-139],[-12,-127],[0,-116],[12,-127]],'#d4b7bf');}
     if(civ.theme==='medieval'){[-31,0,27].forEach(dx=>{rect(c,dx-5,-96,12,17,'#869283');rect(c,dx-7,-99,5,7,'#b3b69a');rect(c,dx+3,-99,5,7,'#b3b69a');});}
     if(z&&civ.theme!=='robot'){for(let i=0;i<5;i++)poly(c,[[-38+i*17,-85],[-32+i*17,-103-(i%2)*10],[-25+i*17,-85]],'#acb69b');}
     if(civ.theme==='ghost'){poly(c,[[-57,-83],[-35,-99],[35,-99],[57,-83]],'#3a3448');rect(c,-51,-85,102,5,'#8f7c9b');poly(c,[[-40,-112],[-20,-124],[20,-124],[40,-112]],'#343241');rect(c,-35,-113,70,4,'#9c8ba4');line(c,-31,-77,-31,-20,'#ba9e97',3);line(c,31,-77,31,-20,'#ba9e97',3);rect(c,-10,-57,20,12,'#c5b184');text(c,'符',-5,-48,'#685559',9);}
@@ -139,9 +139,9 @@ window.Renderer=(()=>{
       c.restore();}
     WarArt.fx(c,state);
     const me=state.players[opts.seat||0];if(me){text(c,me.team==='hk'?'后方资源区  /  安全采集':'感染资源区  /  安全采集',me.team==='hk'?65:1495,552,'#719097',12);}
-    text(c,'九龙防线 · KOWLOON PERIMETER',755,566,'#5f8089',11);c.restore();
+    text(c,'帝都防线 · IMPERIAL PERIMETER',755,566,'#5f8089',11);c.restore();
   }
-  function menu(canvas){const players=[{team:'hk',civId:'hk_police',name:'香港守军',isAI:false},{team:'zom',civId:'zom_classic',name:'感染者',isAI:true}];const s=Sim.createInitialState({seed:7,mode:'1v1',players});s.players.forEach(p=>{p.baseX=p.team==='hk'?210:1590;p.workers=[];});s.units=[];
+  function menu(canvas){const players=[{team:'hk',civId:'hk_police',name:'帝国守军',isAI:false},{team:'zom',civId:'zom_classic',name:'感染者',isAI:true}];const s=Sim.createInitialState({seed:7,mode:'1v1',players});s.players.forEach(p=>{p.baseX=p.team==='hk'?210:1590;p.workers=[];});s.units=[];
     return {draw(){s.time=performance.now()/1000;draw(canvas,s,{seat:0});const c=canvas.getContext('2d');['hk_finance','hk_university','hk_police','hk_gang','hk_wild','zom_classic','zom_necro','zom_asym'].forEach((id,i)=>{const uid=Object.keys(CIVS[id].units)[i%7],x=620+i*66;Pixel.draw(c,id,uid,x,475,110,i<5?'walk':'attack',Math.floor(s.time*7+i)% (i<5?8:6),i<5?1:-1);});}};
   }
   function unitSize(def){return (def.art?.scale||1)*(def.arch==='zom_giant'?90:def.machine?84:70);}

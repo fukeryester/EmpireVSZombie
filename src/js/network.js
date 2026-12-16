@@ -15,7 +15,7 @@ window.BattleNet=class BattleNet{
     await Promise.race([client.connect(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('房间服务连接超时')),8000))]);
   }
   player(member,slot){const side=slot<this.lobby.size?'hk':'zom';return {clientId:member.client_id,userId:member.user_id,name:member.username,team:side,civId:side==='hk'?'hk_police':'zom_classic',ready:false,isAI:false};}
-  async create(size,ranked){if(!BattleNet.gameId())throw new Error('请在 GameHub 登录后从第二代游戏页面创建房间。');this.requestedSize=size;this.requestedRanked=ranked;await this.connect();const r=await this.client.createRoom(BattleNet.gameId(),size*2);this.client.join(r.code);}
+  async create(size,ranked){if(!BattleNet.gameId())throw new Error('请在 GameHub 登录后从游戏页面创建房间。');this.requestedSize=size;this.requestedRanked=ranked;await this.connect();const r=await this.client.createRoom(BattleNet.gameId(),size*2);this.client.join(r.code);}
   async join(code){if(!/^[A-Z0-9]{6}$/.test(code))throw new Error('请输入6位房间号');await this.connect();this.client.join(code);}
   broadcast(data){this.queue(null,data);}
   send(id,data){this.queue(id,data);}

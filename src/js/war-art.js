@@ -13,7 +13,7 @@ window.WarArt=(()=>{
     P(c,[[-190,-5],[-244,-62],[-241,-2],[-204,23]],'#385462');P(c,[[-180,25],[-230,66],[-173,52],[-138,35]],'#799699');P(c,[[138,-45],[169,-88],[187,-45]],'#8dada9');
     R(c,-63,49,128,30,ink);R(c,-57,52,116,18,'#9eaa99');for(let x=-48;x<=44;x+=18)R(c,x,55,12,9,'#71c2c2');L(c,-93,30,-57,55,steel,5);L(c,90,30,59,55,steel,5);
     for(const x of [-128,0,125]){R(c,x-21,24,42,23,ink);R(c,x-17,27,34,14,'#658b90');const spin=Math.sin(t*26+x)*20;L(c,x-21,35+spin/3,x+21,35-spin/3,edge,3);L(c,x,18,x,51,steel,3);glow(c,x,40,25,'#7bf7e458');}
-    for(const x of [-55,15,60]){R(c,x,73,14,12,steel);R(c,x+4,83,6,8,gold);}text(c,'HK • AERIAL COMMAND',0,-8,10,ink);c.restore();
+    for(const x of [-55,15,60]){R(c,x,73,14,12,steel);R(c,x+4,83,6,8,gold);}text(c,'IMPERIAL • AERIAL COMMAND',0,-8,10,ink);c.restore();
   }
   function train(c,u,t){const y=Renderer.groundY(u.row),parts=War.trainParts(u);const left=440,right=1360;for(let x=left;x<right;x+=25)R(c,x,y+5,4,13,'#60747a');L(c,left,y+7,right,y+7,'#a8b8af',2);L(c,left,y+14,right,y+14,'#829994',2);for(const [i,part]of parts.entries()){c.save();c.translate(part.x,y);glow(c,0,-25,65,'#6acbcd1e');R(c,-39,-65,78,53,ink);R(c,-35,-60,70,40,'#486270');P(c,[[-35,-60],[-22,-76],[24,-76],[35,-60]],'#8fa7a5');R(c,-34,-37,68,7,gold);R(c,-31,-58,22,14,'#182f40');R(c,-28,-55,16,8,cyan);R(c,-4,-57,32,15,'#6d858d');for(let n=0;n<4;n++)R(c,0+n*7,-54,4,8,'#a8b7a5');
       R(c,-43,-19,86,10,'#152d3c');for(const x of [-25,22]){ellipse(c,x,-7,11,11,ink);ring(c,x,-7,7,steel,3);L(c,x-5,-7-Math.sin(t*7)*5,x+5,-7+Math.sin(t*7)*5,edge,2);}L(c,-24,-10,23,-10,steel,3);

@@ -10,4 +10,4 @@ http.createServer((req,res) => {
   if(file === root) file = path.join(root,'index.html');
   if(!file.startsWith(root + path.sep)) {res.writeHead(403).end(); return;}
   fs.readFile(file,(error,body) => {res.writeHead(error?404:200,{'Content-Type':types[path.extname(file)] || 'application/octet-stream','Cache-Control':'no-cache'});res.end(error?'Not found':body);});
-}).listen(Number(process.env.PORT || 4174),'127.0.0.1',() => console.log('香港大战僵尸2 http://127.0.0.1:' + (process.env.PORT || 4174)));
+}).listen(Number(process.env.PORT || 4174),'127.0.0.1',() => console.log('帝国大战僵尸 http://127.0.0.1:' + (process.env.PORT || 4174)));

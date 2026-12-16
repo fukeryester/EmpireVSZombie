@@ -12,14 +12,14 @@
     CIVS[id]={id,side,name,color,accent,desc,theme,bonus,baseIncome:5.5,baseCap:24,baseRegen:3,buildings:JSON.parse(JSON.stringify(source.buildings)),units,skills:[]};
     CIVS[id].skills=Array.from({length:3},(_,i)=>id+'_skill_'+i);
   };
-  add('hk_university','hk','香港大学城','#46bab9','#a2f4dd','科研、急救与自动化防线。采集效率 +12%。',[
-    ['student','校园守卫',1,'melee_cheap'],['medic','急救研究员',2,'support',{support:'heal',healAmt:30}],['engineer','工程系射手',2,'ranged_light'],['drone','巡防无人机',3,'ranged_heavy',{machine:true}],['exo','外骨骼教授',3,'melee_tank',{machine:true}],['mortar','电磁迫击炮',3,'zom_cata',{lobber:true,machine:true}],['sentinel','城大守望机甲',4,'ranged_heavy',{splash:36,machine:true}]
+  add('hk_university','hk','帝国大学城','#46bab9','#a2f4dd','科研、急救与自动化防线。采集效率 +12%。',[
+    ['student','校园守卫',1,'melee_cheap'],['medic','急救研究员',2,'support',{support:'heal',healAmt:30}],['engineer','工程系射手',2,'ranged_light'],['drone','巡防无人机',3,'ranged_heavy',{machine:true}],['exo','外骨骼教授',3,'melee_tank',{machine:true}],['mortar','电磁迫击炮',3,'zom_cata',{lobber:true,machine:true}],['sentinel','帝国守望机甲',4,'ranged_heavy',{splash:36,machine:true}]
   ],'university','gather');
-  add('hk_wild','hk','港氏野人帮','#b8a56b','#f3d49a','中世纪部族、盾墙与重型投石。民房便宜25%。',[
-    ['club','木棒民兵',1,'melee_cheap'],['archer','长弓猎手',2,'ranged_light'],['pike','长枪卫士',2,'melee_cheap'],['knight','铁甲斧卫',3,'melee_tank'],['shaman','山城祭司',3,'support',{support:'heal',healAmt:34}],['trebuchet','重型投石机',3,'zom_cata',{lobber:true,machine:true}],['warlord','港氏战王',4,'melee_tank',{splash:42}]
+  add('hk_wild','hk','帝国荒野部族','#b8a56b','#f3d49a','中世纪部族、盾墙与重型投石。民房便宜25%。',[
+    ['club','木棒民兵',1,'melee_cheap'],['archer','长弓猎手',2,'ranged_light'],['pike','长枪卫士',2,'melee_cheap'],['knight','铁甲斧卫',3,'melee_tank'],['shaman','山城祭司',3,'support',{support:'heal',healAmt:34}],['trebuchet','重型投石机',3,'zom_cata',{lobber:true,machine:true}],['warlord','帝国战王',4,'melee_tank',{splash:42}]
   ],'medieval','housing');
-  add('hk_gang','hk','香港黑帮','#a784c4','#efbadb','霓虹街头的刀手、枪手与改装车。训练速度 +15%。',[
-    ['blade','街头刀手',1,'melee_fast'],['pistol','堂口枪手',2,'ranged_light'],['fire','燃瓶打手',2,'ranged_aoe',{splash:30}],['enforcer','红棍打手',3,'melee_tank'],['tommy','冲锋枪手',3,'ranged_heavy'],['van','改装战车',3,'ranged_heavy',{machine:true,splash:25}],['boss','九龙龙头',4,'ranged_ceo']
+  add('hk_gang','hk','帝国黑曜盟','#a784c4','#efbadb','霓虹街头的刀手、枪手与改装车。训练速度 +15%。',[
+    ['blade','暗影刀手',1,'melee_fast'],['pistol','黑曜枪手',2,'ranged_light'],['fire','燃瓶突击手',2,'ranged_aoe',{splash:30}],['enforcer','重锤打手',3,'melee_tank'],['tommy','冲锋枪手',3,'ranged_heavy'],['van','改装战车',3,'ranged_heavy',{machine:true,splash:25}],['boss','黑曜首领',4,'ranged_ceo']
   ],'gang','training');
   add('zom_robot','zom','AI机器人僵尸','#758fbc','#94d9fd','被感染的自治机械。全军消耗木头与黄金。',[
     ['scrap','废铁行尸',1,'zom_normal',{machine:true}],['crawler','机械爬行者',2,'zom_hopper',{machine:true,jump:110}],['laser','镭射尸兵',2,'ranged_light',{machine:true}],['bulwark','装甲屠夫',3,'zom_giant',{machine:true}],['rail','轨道炮台',3,'ranged_heavy',{machine:true}],['fabricator','修复节点',3,'support',{support:'heal',healAmt:38,machine:true}],['titan','失控主脑',4,'zom_giant',{machine:true,splash:48}]

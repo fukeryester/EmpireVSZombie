@@ -1,8 +1,8 @@
 {
-  "name": "hong-kong-vs-zombies-2",
+  "name": "empire-vs-zombies",
   "version": "0.6.0",
   "private": true,
-  "description": "香港大战僵尸2：生死存亡",
+  "description": "帝国大战僵尸",
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
