@@ -126,6 +126,6 @@
       if(noticeUntil&&now>noticeUntil){$('battle-notice').textContent='';noticeUntil=0;}
     }Sound.tick(app.state,app.screen,app.paused||app.aborted||app.replaySeeking);requestAnimationFrame(loop);
   }
-  setup();hero.draw();Progress.init().then(()=>{$('connection').innerHTML='<i></i> '+(Progress.online()?'GameHub 已连接':'本地就绪');});requestAnimationFrame(loop);
+  setup();hero.draw();Sprites.onReady(()=>{hero.draw();portraits($('civ-grid'));});Progress.init().then(()=>{$('connection').innerHTML='<i></i> '+(Progress.online()?'GameHub 已连接':'本地就绪');});requestAnimationFrame(loop);
   window.HKVZ2={app,dispatch,start,startLocal,toast,escape,networkEvent,setScreen:screen,refreshHUD:hud,leaveBattle,stopRecording};
 })();
