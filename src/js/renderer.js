@@ -219,7 +219,10 @@ window.Renderer = (() => {
     c.translate(w.x, y);
     const scale = 0.78 * (p.civId === 'zom_asym' ? 1.05 : 1);
     c.scale(scale, scale);
-    Pixel.draw(c, p.civId, '__worker_' + w.job, 0, 0, 74, state, frame, p.team === 'hk' ? 1 : -1);
+    const walkDir = w.phase === 'walk' && w.targetX != null && Math.abs(w.targetX - w.x) > 2
+      ? (w.targetX > w.x ? 1 : -1)
+      : (p.team === 'hk' ? 1 : -1);
+    Pixel.draw(c, p.civId, '__worker_' + w.job, 0, 0, 74, state, frame, walkDir);
     c.restore();
   }
 
@@ -393,12 +396,6 @@ window.Renderer = (() => {
     }
 
     WarArt.fx(c, state);
-
-    const me = state.players[opts.seat || 0];
-    if (me) {
-      text(c, me.team === 'hk' ? '后方资源区  /  安全采集' : '感染资源区  /  安全采集', me.team === 'hk' ? 65 : 1495, 552, '#86aeb6', 12);
-    }
-    text(c, '帝都防线 · IMPERIAL PERIMETER', 748, 566, '#7ea4ad', 12);
     c.restore();
   }
 

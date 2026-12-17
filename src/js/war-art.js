@@ -33,8 +33,7 @@ window.WarArt = (() => {
     // Real pixel Zeppelin sprite (facing right by default; flipX when dir < 0)
     Sprites.draw(c, 'war/zeppelin', 0, 0, 340, 142, { anchor: 'center', flipX: u.dir < 0 });
     // Animated engine flame behind tail
-    Sprites.draw(c, 'fx/fire_' + (Math.floor(t * 12) % 3), -u.dir * 165, 2, 42, 26, { anchor: 'center', flipX: u.dir > 0 });
-    text(c, 'IMPERIAL • AERIAL COMMAND', 0, -76, 11, '#d9f4eb');
+    Sprites.draw(c, 'fx/fire_' + (Math.floor(t * 12) % 3), -u.dir * 165, 2, 42, 26, { anchor: 'center', flipX: u.dir < 0 });
     c.restore();
   }
 

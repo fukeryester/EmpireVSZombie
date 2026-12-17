@@ -13,3 +13,248 @@
 
 .replay-library{padding:22px}.replay-library-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:15px}.replay-library-tools>span{margin-right:auto;color:#c9d9bd;font-size:13px}.replay-import{cursor:pointer;padding:10px 16px;border:1px solid #617a73;font-size:12px}.replay-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}.replay-card{background:#172e3a;border:1px solid #45616a;padding:20px;min-width:0}.replay-card h3{color:#e4d19f;margin:5px 0 12px;font-size:19px}.replay-card p{font-size:12px;color:#adc5c4;line-height:1.8;overflow-wrap:anywhere}.replay-card .replay-actions{display:flex;gap:10px;margin-top:15px}.replay-tag{font-size:10px;color:#99d7bd}.replay-toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 22px;background:#24424b;border-top:1px solid #8dafa2;border-bottom:1px solid #8dafa2}.replay-toolbar[hidden]{display:none}.replay-toolbar>b{color:#f2d9a0}.replay-toolbar label{font-size:12px;display:flex;align-items:center;gap:7px}.replay-toolbar select{max-width:240px}.replay-toolbar input{flex:1;min-width:150px;accent-color:#dec583}.replay-toolbar span{font-size:12px}.replay-toolbar button{font-size:12px;padding:8px 12px}.replay-toolbar #replay-status{color:#cde5c0}.replay-toolbar #replay-time{font-variant-numeric:tabular-nums}.replay-empty{grid-column:1/-1;padding:40px;text-align:center;color:#aac3c1}
 @media(max-width:720px){.topbar{flex-wrap:wrap;height:auto;min-height:64px;padding-top:10px;row-gap:8px}.topbar nav{order:3;width:100%;height:36px;margin-left:0;display:flex;justify-content:space-between}.topbar nav button{flex:1;font-size:11px;padding:8px 4px}.replay-list{grid-template-columns:1fr}.replay-library{padding:14px}.replay-toolbar{padding:12px;gap:9px}.replay-toolbar>b{width:100%}.replay-toolbar input{flex-basis:100%;min-width:0}.replay-toolbar select{max-width:185px}.replay-library-tools button{font-size:11px;padding:8px}.replay-card{padding:16px}}
+.rank-board-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.rank-board-head h2{margin-bottom:0}.rank-board-head button{padding:6px 12px;font-size:11px}
+
+/* Zero-scroll single-viewport battle UI + extended sky + action menu + player HUD strip */
+body.in-battle{overflow:hidden;height:100dvh}
+body.in-battle #app{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+body.in-battle .topbar{display:none}
+body.in-battle #play.active{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+body.in-battle .battle-top{height:30px;min-height:30px;padding:2px 10px;gap:10px;flex-wrap:nowrap;flex-shrink:0;background:#0c1720;border-bottom:1px solid #1f333e;justify-content:space-between}
+body.in-battle .battle-identity{width:auto;min-width:0;display:flex;align-items:center;gap:8px;font-size:11px;white-space:nowrap}
+body.in-battle .battle-identity b{display:inline;margin:0;font-size:10px;color:var(--gold)}
+body.in-battle .battle-tools{gap:4px;font-size:10px;flex-shrink:0}
+body.in-battle .battle-tools>span{margin-right:4px}
+body.in-battle .battle-tools button{padding:3px 6px;font-size:10px}
+body.in-battle .replay-toolbar{padding:5px 12px;gap:8px;flex-shrink:0}
+body.in-battle .battlefield{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(180deg,#020709 0%,#030a0b 45%,#040c0c 100%);border-bottom:1px solid #22353f;overflow:hidden}
+.sky-stars{position:absolute;inset:0 0 32% 0;z-index:1;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 7% 18%,#b8d8d099 50%,transparent 100%),radial-gradient(1px 1px at 14% 42%,#93b8b488 50%,transparent 100%),radial-gradient(1.5px 1.5px at 23% 14%,#dceae0aa 50%,transparent 100%),radial-gradient(1px 1px at 31% 36%,#8cb3b277 50%,transparent 100%),radial-gradient(1.5px 1.5px at 42% 20%,#cfe4da99 50%,transparent 100%),radial-gradient(1px 1px at 51% 48%,#89afb077 50%,transparent 100%),radial-gradient(1.5px 1.5px at 59% 12%,#e2efe3aa 50%,transparent 100%),radial-gradient(1px 1px at 67% 32%,#95b9b888 50%,transparent 100%),radial-gradient(1.5px 1.5px at 76% 19%,#d4e7dc99 50%,transparent 100%),radial-gradient(1px 1px at 84% 40%,#8eb4b488 50%,transparent 100%),radial-gradient(1.5px 1.5px at 92% 15%,#dcece2aa 50%,transparent 100%),radial-gradient(1px 1px at 96% 35%,#8fb3b477 50%,transparent 100%);background-repeat:no-repeat}
+body.in-battle .battlefield canvas{position:relative;z-index:2;width:100%;height:100%;max-height:100%;object-fit:contain;object-position:center bottom}
+.battle-hud-float{position:absolute;top:6px;left:50%;transform:translateX(-50%);z-index:12;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;width:min(460px,80%)}
+.battle-hud-float>*{pointer-events:auto;max-width:100%}
+.battle-hud-float .research-hud{width:100%;padding:5px 10px;border:1px solid #648a81;border-radius:3px;background:#142830eb}
+.battle-hud-float .research-hud>div:first-child{font-size:10px;margin-bottom:4px}
+.battle-hud-float .research-progress{height:5px}
+.battle-hud-float .base-alert{padding:5px 12px;font-size:10px;border-width:1px;border-radius:3px}
+.battle-hud-float .war-command{background:transparent}
+.battle-hud-float .war-trigger{margin:0;padding:7px 18px;font-size:13px}
+.battle-hud-float .war-trigger small{font-size:9px;margin-top:2px}
+.battle-hud-float .war-command #war-status{padding:3px 9px;font-size:10px;background:#12242ed9;border:1px solid #4d676b;border-radius:3px}
+
+/* Top-left hierarchical drill-down action menu (pure icon Back & Collapse on right) */
+.action-menu{position:absolute;left:8px;top:8px;z-index:16;max-width:calc(100% - 16px)}
+.action-menu[hidden]{display:none}
+.am-trigger{padding:6px 12px;background:#11242ee8;border:1.5px solid #6b9a90;border-radius:4px;color:#e0ece1;font-size:11px;letter-spacing:1px;box-shadow:0 4px 14px #0008}
+.am-trigger:hover{background:#1b3843;border-color:#9fd3b8}
+.am-bar{display:inline-flex;align-items:stretch;gap:6px;padding:4px 6px;background:#0e1f29f2;border:1.5px solid #68948b;border-radius:4px;box-shadow:0 6px 20px #000a;max-width:100%}
+.am-items{display:flex;align-items:stretch;gap:5px;flex-wrap:wrap}
+.am-btn{padding:4px 9px;min-width:66px;background:#162b36;border:1px solid #446269;border-radius:3px;text-align:left;line-height:1.25}
+.am-btn b{display:block;font-size:10px;color:#e3ece0;font-weight:400;white-space:nowrap}
+.am-btn small{display:block;font:8px var(--mono);color:#d3bd88;margin-top:2px;white-space:nowrap}
+.am-btn .res{width:8px;height:8px;margin-right:2px}
+.am-btn.am-cat{text-align:center;min-width:74px;background:#18303b;border-color:#577f7c}
+.am-btn.am-accent{background:#1d3e3a;border-color:#88bfa6}
+.am-btn.am-warn{background:#342b24;border-color:#9e7d5a}
+.am-step{display:inline-flex;align-items:center;gap:4px;padding:2px 5px;background:#142731;border:1px solid #415e66;border-radius:3px}
+.am-step button{width:22px;height:22px;padding:0;font-size:13px;display:grid;place-content:center;background:#1e3541;border-color:#53737a}
+.am-step button.am-plus{background:#24483f;border-color:#85bca3;color:#e8f6ea}
+.am-step span{display:inline-flex;align-items:center;gap:3px;font:10px var(--mono);color:#e2ece0;min-width:24px;justify-content:center}
+.am-step .res{width:10px;height:10px;margin:0}
+.am-site{display:inline-flex;align-items:center;gap:4px;padding:3px 6px;background:#142731;border:1px solid #415e66;border-radius:3px;font-size:10px;color:#dce8dc}
+.am-site button{padding:2px 6px;font-size:9px}
+.am-site button.am-accent{background:#24483f;border-color:#85bca3;color:#e8f6ea}
+.am-site button.am-danger{background:#5d2c31;border-color:#bd7370;color:#fce0da}
+.am-empty{align-self:center;padding:0 6px;font-size:10px;color:#8faeb0}
+.am-nav{display:flex;align-items:center;gap:4px;padding-left:6px;border-left:1px solid #2b454e;flex-shrink:0}
+.am-icon{width:28px;height:28px;padding:0;display:grid;place-content:center;background:#192e3a;border:1px solid #537479;border-radius:3px;color:#d6e6dc}
+.am-icon:hover{background:#274653;border-color:#98cbb4}
+.am-icon.am-close{color:#e2b2aa;border-color:#6d4e50}
+.am-icon.am-close:hover{background:#4d2a2f;border-color:#c97f7b}
+
+/* Subtle in-scene hit targets (preserved alongside action menu) */
+.scene-overlay{position:absolute;pointer-events:none;z-index:6}
+.scene-overlay[hidden],.scene-popover[hidden],.queue-strip[hidden]{display:none}
+.scene-spot{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;transition:opacity .15s,transform .15s,border-color .15s,background .15s;color:#dce8dd}
+.scene-spot.res-spot{width:34px;height:40px;padding:0;border:0;background:transparent;display:flex;align-items:flex-end;justify-content:center}
+.scene-spot.res-spot span{min-width:16px;height:14px;padding:0 4px;border-radius:7px;background:#0d1a24b8;border:1px solid #59767388;font:9px var(--mono);line-height:12px;color:#d6e4da;opacity:.52;transition:opacity .15s,border-color .15s,transform .15s}
+.scene-spot.res-spot:hover span,.scene-spot.res-spot:focus-visible span,.scene-spot.res-spot.is-active span{opacity:1;border-color:#a5d3b7;background:#17323ff2;transform:scale(1.12)}
+.scene-spot.slot-empty{width:13px;height:13px;padding:0;border-radius:3px;opacity:.14;background:#83bba520;border:1px dashed #a8d4bc99;font:9px var(--mono);display:grid;place-content:center}
+.scene-spot.slot-empty.is-mount{width:12px;height:12px;border-radius:50%;opacity:.12}
+.scene-spot.slot-empty:hover,.scene-spot.slot-empty:focus-visible,.scene-spot.slot-empty.is-active{opacity:.94;width:22px;height:22px;background:#20413ae8;border-style:solid;border-color:#b7e5c6}
+.scene-spot.slot-empty.is-placing{opacity:1;width:26px;height:26px;background:#2f5e53de;border:2px solid #cbf5d0;color:#ebffec}
+.scene-spot.slot-built{width:28px;height:30px;padding:0;opacity:0;background:transparent;border:1px solid transparent;border-radius:3px}
+.scene-spot.slot-built:hover,.scene-spot.slot-built:focus-visible,.scene-spot.slot-built.is-active{opacity:1;background:#14283466;border-color:#a4cfc0}
+.scene-spot.slot-built.is-paused{opacity:.9;width:18px;height:18px;border-radius:50%;background:#6b4a1ce6;border-color:#f2cb78;color:#ffebb3;font-size:10px;display:grid;place-content:center}
+.scene-spot.hq-spot{width:50px;height:72px;padding:0;opacity:0;background:transparent;border:1px solid transparent;border-radius:4px}
+.scene-spot.hq-spot:hover,.scene-spot.hq-spot:focus-visible,.scene-spot.hq-spot.is-active{opacity:1;background:#142c3638;border-color:#a4cfc088}
+.scene-spot.hq-spot .hq-dot{display:block;width:7px;height:7px;border-radius:50%;background:#e9b775;margin:0 auto;box-shadow:0 0 6px #e9b775}
+.scene-spot.hq-spot:has(.hq-dot){opacity:.48}
+.scene-spot.hq-spot.is-alert{opacity:.96;width:auto;height:20px;padding:0 6px;background:#8b2739e8;border:1px solid #f4b29a;color:#fff2dc;font-size:9px}
+
+/* In-scene floating container: circular radial wheel, resource +/- stepper, building micro-bar */
+.scene-popover{position:absolute;z-index:20;transform:translate(-50%,-50%);background:transparent;border:0;padding:0;pointer-events:none}
+.scene-wheel{--wheel-r:66px;position:relative;width:calc(var(--wheel-r)*2 + 68px);height:calc(var(--wheel-r)*2 + 68px);pointer-events:none}
+.wheel-ring{position:absolute;left:50%;top:50%;width:calc(var(--wheel-r)*2);height:calc(var(--wheel-r)*2);transform:translate(-50%,-50%);border-radius:50%;border:1.5px dashed #7fb4a299;background:radial-gradient(circle,#0d1b2640 0%,#0d1b268f 66%,transparent 72%);box-shadow:0 0 24px #0006}
+.wheel-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;padding:0;background:#152a36f2;border:1.5px solid #7aa498;color:#dce8dd;font-size:14px;display:grid;place-content:center;pointer-events:auto}
+.wheel-node{position:absolute;left:calc(50% + var(--dx)*var(--wheel-r));top:calc(50% + var(--dy)*var(--wheel-r));transform:translate(-50%,-50%);pointer-events:auto;min-width:64px;padding:4px 7px;border-radius:18px;background:#10222ef5;border:1.5px solid #6b968d;box-shadow:0 4px 14px #000b;text-align:center;line-height:1.25}
+.wheel-node b{display:block;font-size:10px;color:#e3ece0;white-space:nowrap}
+.wheel-node small{display:block;font:8px var(--mono);color:#d3bd88;margin-top:2px;white-space:nowrap}
+.wheel-node .res{width:8px;height:8px;margin-right:2px}
+.wheel-node.w-accent{background:#1b3b38f5;border-color:#8ec7ad}
+.wheel-node.w-danger{background:#4a2329f5;border-color:#c97c78}
+.wheel-node:hover:not(:disabled){background:#224148;border-color:#b8e5c8;transform:translate(-50%,-50%) scale(1.06)}
+.res-stepper{pointer-events:auto;display:inline-flex;align-items:center;gap:5px;padding:3px 5px;border-radius:20px;background:#10212cf5;border:1.5px solid #82b3a3;box-shadow:0 6px 18px #000b}
+.res-stepper button{width:26px;height:26px;padding:0;border-radius:50%;font-size:14px;display:grid;place-content:center;background:#1c323e;border-color:#53737a}
+.res-stepper button.rs-plus{background:#284e43;border-color:#8ec5ac;color:#eaf7eb}
+.res-stepper .rs-mid{display:inline-flex;align-items:center;gap:4px;padding:0 3px;font:12px var(--mono);color:#e5efe3}
+.res-stepper .rs-mid .res{width:11px;height:11px;margin:0}
+.res-stepper .rs-mid small{font-size:8px;color:#9bc0b2}
+.site-micro{pointer-events:auto;display:inline-flex;align-items:center;gap:5px;padding:4px 7px;border-radius:18px;background:#10212cf5;border:1.5px solid #7ca599;box-shadow:0 6px 18px #000b;white-space:nowrap}
+.site-micro b{font-size:10px;color:#dce8dc;margin-right:2px}
+.site-micro button{padding:3px 7px;font-size:9px;border-radius:10px}
+.site-micro .sm-accent{background:#284e43;border-color:#8ec5ac;color:#eaf7eb}
+.site-micro .sm-danger{background:#5d2c31;border-color:#bd7370;color:#fce0da}
+.site-micro .sm-close{border:0;background:none;padding:0 3px;font-size:13px;color:#9ab1b4}
+
+/* Lower-left live player status panel (square portrait on left + compact 2-row RPG stat grid on right) */
+.player-strip{flex-shrink:0;display:flex;align-items:center;gap:10px;padding:4px 8px;background:#0d1a22;border-bottom:1px solid #223540;overflow:hidden}
+.player-hud{display:inline-flex;align-items:stretch;background:#0f2027;border:1.5px solid #597c74;border-radius:4px;box-shadow:inset 0 0 0 1px #1b343c;overflow:hidden;flex-shrink:0}
+.hud-portrait-box{position:relative;width:54px;height:54px;flex-shrink:0;background:#0b171f;border-right:1.5px solid #738e79}
+.hud-portrait-box canvas{width:100%;height:100%;display:block;object-fit:cover}
+.hud-age-badge{position:absolute;right:2px;bottom:2px;min-width:17px;height:17px;padding:0 3px;border-radius:50%;background:#0e1d26;border:1.5px solid #d5b672;color:#f5df9c;font:700 9px var(--mono);display:grid;place-content:center}
+.hud-stats{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:4px 10px}
+.hs-row{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.hs-item{display:inline-flex;align-items:center;gap:4px;font:12px var(--mono);color:#e4eee1}
+.hs-item .res{width:11px;height:11px;margin:0}
+.hs-item .hs-ic{font-style:normal;font-size:11px;color:#9cc5b2}
+.hs-item b{font-weight:400}
+.hs-item small{font-size:8px;color:#7ca0a2}
+.hs-hp{position:relative;padding-bottom:3px}
+.hs-hpbar{position:absolute;left:0;right:0;bottom:0;height:2px;background:#09151d;display:block}
+.hs-hpbar i{display:block;height:100%;background:#79bf9f}
+
+/* Compact inline active training queue chips sitting right beside player HUD */
+.queue-strip{display:flex;gap:5px;flex-wrap:nowrap;overflow:hidden;align-items:center;min-width:0}
+.q-pill{position:relative;display:inline-flex;align-items:center;gap:5px;padding:4px 7px;background:#11232d;border:1px solid #48686a;border-radius:3px;font-size:9px;color:#d6e4d8;overflow:hidden;white-space:nowrap;flex-shrink:0}
+.q-pill>i{position:absolute;left:0;bottom:0;height:2px;background:#97c7ab}
+.q-pill b{font-weight:400}
+.q-pill small{font:8px var(--mono);color:#98b6b1}
+.q-pill button{width:15px;height:15px;padding:0;border:0;background:#243a42;color:#d8b7ad;font-size:11px;line-height:1;display:grid;place-content:center}
+
+/* Unified single-row bottom combat bar: 7 units + 3 skills (no tabs, no sidebar, no scrollbars) */
+.combat-bar{flex-shrink:0;height:80px;display:flex;align-items:stretch;gap:6px;padding:5px 8px;background:#111f29;overflow:hidden}
+.combat-units{flex:1;min-width:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.combat-units .unit-button{position:relative;padding:0 0 3px;background:#172934;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.combat-units .unit-button canvas{width:100%;height:36px;display:block;object-fit:contain;background:#13212a}
+.combat-units .unit-button strong{font-size:9px;padding:2px 5px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.combat-units .unit-button .unit-cost{font:8px var(--mono);padding:0 5px 1px;color:#b8c7b3;white-space:nowrap;overflow:hidden}
+.combat-units .unit-button .hotkey{top:2px;left:4px;font-size:8px}
+.combat-units .unit-button .tier{top:2px;right:4px;font-size:7px}
+.combat-units .unit-button .q-badge{position:absolute;right:4px;top:14px;padding:1px 4px;border-radius:2px;background:#2a5547e6;border:1px solid #96cbb1;color:#e9faea;font:8px var(--mono)}
+.combat-units .unit-button .unit-prog{position:absolute;left:0;bottom:0;height:2px;background:#97cba9;transition:width .15s linear}
+.combat-units .unit-button.locked:after{top:13px;font-size:8px}
+.combat-skills{width:246px;flex-shrink:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding-left:6px;border-left:1px solid #293d48}
+.skill-chip{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:4px 3px;background:#162833;border:1px solid #354b56;text-align:center}
+.skill-chip strong{font-size:10px;color:#d6c89d;font-weight:400;line-height:1.25}
+.skill-chip small{font:8px var(--mono);color:#8ca9a5}
+.skill-chip.is-ready{border-color:#c9b176;background:#223438;box-shadow:inset 0 0 12px #d2b58324}
+.skill-chip.is-ready strong{color:#f2d896}
+
+/* Mobile landscape (360-430px height): zero scrollbars, crisp action menu, player HUD & 66px combat bar */
+@media(max-height:540px){
+  body.in-battle .battle-top{height:26px;min-height:26px;padding:1px 6px;gap:6px}
+  body.in-battle .battle-identity{gap:5px;font-size:9px}
+  body.in-battle .battle-tools{gap:3px;font-size:9px}
+  body.in-battle .battle-tools button{padding:2px 5px;font-size:8px}
+  .action-menu{left:6px;top:6px}
+  .am-trigger{padding:4px 9px;font-size:10px}
+  .am-bar{padding:3px 5px;gap:4px}
+  .am-btn{padding:3px 6px;min-width:54px}
+  .am-btn b{font-size:9px}
+  .am-btn small{font-size:7px}
+  .am-icon{width:24px;height:24px}
+  .scene-wheel{--wheel-r:50px}
+  .wheel-node{min-width:54px;padding:3px 5px}
+  .wheel-node b{font-size:8px}
+  .wheel-node small{font-size:7px}
+  .player-strip{padding:3px 6px;gap:6px}
+  .hud-portrait-box{width:40px;height:40px}
+  .hud-age-badge{min-width:14px;height:14px;font-size:8px}
+  .hud-stats{gap:2px;padding:2px 7px}
+  .hs-row{gap:8px}
+  .hs-item{font-size:10px;gap:2px}
+  .hs-item .res{width:9px;height:9px}
+  .hs-item .hs-ic{font-size:9px}
+  .combat-bar{height:66px;padding:3px 6px;gap:5px}
+  .combat-units{gap:4px}
+  .combat-units .unit-button canvas{height:28px}
+  .combat-units .unit-button strong{font-size:8px;padding:1px 3px 0}
+  .combat-units .unit-button .unit-cost{font-size:7px;padding:0 3px}
+  .combat-skills{width:180px;padding-left:5px}
+  .skill-chip strong{font-size:8px}
+  .skill-chip small{font-size:7px}
+  body.in-battle #battle-notice{top:4px;font-size:9px;padding:4px 10px}
+}
+
+/* Mobile portrait (narrow width, tall height): still zero scrollbars, compact player HUD + 4+3 units + 3 skills */
+@media(max-width:720px) and (min-height:541px){
+  body.in-battle .battle-top{height:auto;flex-wrap:wrap;padding:4px 8px;gap:4px}
+  body.in-battle .battle-tools{margin-left:auto}
+  .player-strip{flex-wrap:wrap;padding:4px 6px;gap:5px}
+  .player-hud{width:100%}
+  .hud-portrait-box{width:44px;height:44px}
+  .hud-stats{padding:3px 6px;gap:3px;flex:1;min-width:0}
+  .hs-row{gap:6px;flex-wrap:wrap}
+  .hs-item{font-size:10px;gap:2px}
+  .combat-bar{height:auto;flex-direction:column;gap:5px;padding:6px}
+  .combat-units{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .combat-units .unit-button canvas{height:34px}
+  .combat-skills{width:100%;border-left:0;border-top:1px solid #293d48;padding:5px 0 0}
+  .skill-chip{padding:6px 4px}
+}
+
+/* Streamlined clutter-free lobby & battle polish */
+.topbar{height:58px;gap:28px}
+#menu{max-width:1280px;padding:16px 3% 20px}
+.hero{height:165px}
+.hero-content{left:28px;top:50%;transform:translateY(-50%)}
+.hero h1{font-size:40px;letter-spacing:5px;margin:0}
+.setup{margin-top:14px;padding:18px 20px}
+.setup-row{padding-bottom:14px;margin-bottom:14px;gap:24px}
+.side-switch>button{padding:10px 14px}
+.side-icon{width:28px;height:28px;font-size:15px;margin-right:10px}
+.side-icon.infected{font-size:15px;writing-mode:horizontal-tb}
+.civ-grid{margin-top:12px;gap:8px}
+.civ-card{padding:0 0 8px}
+.civ-card canvas{height:68px;margin-bottom:8px}
+.civ-detail{padding:10px 0;margin-bottom:12px;min-height:38px}
+.bottom-grid{grid-template-columns:1fr;margin-top:12px}
+.online-card{padding:12px 18px;justify-content:space-between;gap:14px}
+.online-head h3{margin:0;font-size:12px;color:#c9d9d2}
+.online-actions{flex-direction:row;align-items:center;gap:8px;min-width:0}
+.online-actions .secondary{padding:7px 12px;font-size:11px}
+.join-group{height:30px}
+.join-group input{width:96px;font-size:10px}
+.join-group button{font-size:10px;padding:4px 10px}
+.battle-footer{display:none}
+.command-tabs button b{margin-left:0}
+.page-heading{margin-bottom:18px}
+.page-heading h1{font-size:24px;margin:0}
+@media(min-width:1500px){
+  #menu{display:block;max-width:1360px;padding:18px 3% 24px}
+  .hero{height:185px;min-height:0}
+  .hero-content{top:50%}
+  .hero h1{font-size:44px}
+  .civ-grid{grid-template-columns:repeat(6,1fr)}
+  .civ-card{display:block;padding:0 0 8px;min-height:0}
+  .civ-card canvas{width:100%;height:72px;margin:0 0 8px}
+  .civ-card strong{padding:0 10px;width:auto}
+}
+@media(max-width:720px){
+  .topbar{height:auto;min-height:56px;gap:12px}
+  .hero{height:110px}
+  .hero-content{left:18px}
+  .hero h1{font-size:28px;letter-spacing:3px}
+  .online-card{flex-wrap:wrap;padding:12px 14px}
+  .online-actions{width:100%;justify-content:space-between}
+}

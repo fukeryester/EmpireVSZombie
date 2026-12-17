@@ -3,7 +3,7 @@ window.HKVZId=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toS
    Sender identity comes from the platform relay, never from a payload's claimed seat. */
 window.BattleNet=class BattleNet{
   constructor(emit){this.emit=emit;this.room=null;this.client=null;this.lobby=null;this.hostId=null;this.playing=false;this.pending=[];this.frameActions=[];this.frameResults=[];this.inputSerial=0;this.frameStart=0;this.sequence=0;this.lastSeq=0;this.lastReceive=0;this.lastPing=0;this.session=null;this.rate=new Map();}
-  static gameId(){return /^\/g\/([^/]+)\//.exec(location.pathname)?.[1]||window.GAMEHUB_GAME_ID||'';}
+  static gameId(){if(window.TOY_MODE)return '';return /^\/g\/([^/]+)\//.exec(location.pathname)?.[1]||window.GAMEHUB_GAME_ID||'';}
   get host(){return this.client?.you?.client_id===this.hostId;}
   get me(){return this.client?.you?.client_id;}
   get mySeat(){return this.lobby?.players.findIndex(p=>p?.clientId===this.me)??-1;}
